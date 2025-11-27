@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Libris | Publica y Lee</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Merriweather:ital,wght@0,300;0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              serif: ['Merriweather', 'serif'],
+            },
+            colors: {
+              brand: {
+                50: '#f5f3ff',
+                100: '#ede9fe',
+                200: '#ddd6fe',
+                300: '#c4b5fd',
+                400: '#a78bfa',
+                500: '#8b5cf6',
+                600: '#7c3aed',
+                700: '#6d28d9',
+                800: '#5b21b6',
+                900: '#4c1d95',
+              }
+            },
+            zIndex: {
+              '100': '100',
+              '1000': '1000',
+              'max': '9999',
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      /* Highlighting Styles for Reader */
+      .highlight-yellow {
+        background-color: #fef08a; /* yellow-200 */
+        color: #000;
+        border-bottom: 2px solid #eab308;
+      }
+      .highlight-green {
+        background-color: #bbf7d0; /* green-200 */
+        color: #000;
+        border-bottom: 2px solid #22c55e;
+      }
+      .highlight-pink {
+        background-color: #fbcfe8; /* pink-200 */
+        color: #000;
+        border-bottom: 2px solid #ec4899;
+      }
+      
+      /* Dark mode overrides */
+      .bg-\[\#1a1a1a\] .highlight-yellow { background-color: #854d0e; color: #fff; border-bottom-color: #ca8a04; }
+      .bg-\[\#1a1a1a\] .highlight-green { background-color: #14532d; color: #fff; border-bottom-color: #16a34a; }
+      .bg-\[\#1a1a1a\] .highlight-pink { background-color: #831843; color: #fff; border-bottom-color: #db2777; }
+
+      /* DEV INSPECTOR CURSOR OVERRIDE */
+      body.inspect-mode-active, 
+      body.inspect-mode-active * {
+        cursor: crosshair !important;
+        /* user-select: none !important; Removed to allow contentEditable interaction */
+      }
+      
+      /* Ensure z-indexes work for dev tools */
+      #dev-toolbar {
+        isolation: isolate;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
+    "@supabase/supabase-js": "https://aistudiocdn.com/@supabase/supabase-js@^2.84.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="bg-slate-50 text-slate-900 antialiased">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
